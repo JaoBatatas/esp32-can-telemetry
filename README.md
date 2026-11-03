@@ -2,11 +2,13 @@
 
 Sistema de telemetria automotiva em tempo real e diagnóstico OBD-II desenvolvido em **C++** com **ESP32** e **PlatformIO**. O projeto realiza a aquisição direta de dados via barramento CAN veicular através da porta OBD-II, decodifica os parâmetros de telemetria e transmite os dados sem fio via WebSockets de baixa latência para um dashboard interativo (executado em um iPad conectado ao Access Point do ESP32).
 
+> **Validação em Veículo Real:** Testado e validado em um **Volkswagen Polo MPI 2020**, realizando a leitura fluida de parâmetros SAE J1979 via barramento CAN a 500 kbps (11 bits / 29 bits).
+
 ---
 
 ## 🚀 Principais Funcionalidades
 
-- **Aquisição de Telemetria em Tempo Real:** Leitura direta de até 43 parâmetros via SAE J1979 Modo 01 (RPM, velocidade, temperatura do líquido de arrefecimento, pressão no coletor (MAP), sonda lambda, avanço de ignição, posição da borboleta, tensão de bateria, entre outros).
+- **Aquisição de Telemetria em Tempo Real:** Leitura direta de parâmetros via SAE J1979 Modo 01 (RPM, velocidade, temperatura do motor, pressão no coletor MAP, sonda lambda, avanço de ignição, posição do acelerador/TPS, tensão da bateria, nível de combustível, etc.).
 - **Arquitetura Dual-Core (FreeRTOS):**
   - **Core 1 (`taskCAN`):** Dedicado à aquisição, envio de requests e decodificação contínua dos frames TWAI/CAN Bus com prioridade de tempo real.
   - **Core 0 (`taskNetwork`):** Gerenciamento do Access Point Wi-Fi, servidor HTTP (porta 80) e servidor WebSocket (porta 81).
@@ -22,6 +24,7 @@ Sistema de telemetria automotiva em tempo real e diagnóstico OBD-II desenvolvid
 
 ## 🛠️ Hardware Utilizado
 
+- **Veículo de Teste:** Volkswagen Polo MPI 2020 (CAN 500 kbps)
 - **Microcontrolador:** ESP32 DevKit V1 (ESP-WROOM-32)
 - **Transceptor CAN:** Módulo SN65HVD230 (alimentação 3.3V, tolerante a 5V na linha de sinal)
 - **Interface Veicular:** Cabo adaptador OBD-II macho 16 pinos para montagem
@@ -37,8 +40,6 @@ Sistema de telemetria automotiva em tempo real e diagnóstico OBD-II desenvolvid
 | **CRX** | GPIO 16 (CAN RX) | — |
 | **CANH** | — | **Pino 6** (CAN High - ISO 15765-4) |
 | **CANL** | — | **Pino 14** (CAN Low - ISO 15765-4) |
-
-> *Nota:* A alimentação do ESP32 pode ser feita via conector USB ou conversor DC-DC step-down 12V -> 5V conectado ao Pino 16 (Bateria +12V) do OBD-II.
 
 ---
 
@@ -82,7 +83,7 @@ Este projeto utiliza o ecossistema **PlatformIO** (extensão recomendada para VS
 2. No iPad ou celular, conecte-se à rede Wi-Fi criada pelo ESP32:
    - **SSID:** `Polo_Telemetry`
    - **Senha:** *(definida no código firmware)*
-3. Abra o navegador web (Safari, Chrome) e acesse:
+3. Abra o navegador web e acesse:
    ```text
    http://192.168.4.1/
    ```
