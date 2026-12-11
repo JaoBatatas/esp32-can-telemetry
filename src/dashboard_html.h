@@ -13,20 +13,40 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
   * { box-sizing:border-box; }
   #stage { position:absolute; top:0; left:0; width:100%; height:100%; background:#000; }
   canvas { position:absolute; top:0; left:0; display:block; }
-  .topBtn { position:absolute; top:0.8%; width:9.8%; min-width:68px; height:4.5%; min-height:28px;
+  .topBtn { position:absolute; top:26px; width:9.8%; min-width:68px; height:28px;
     background:rgba(30,30,30,0.9); border:1px solid #444; color:#ccc;
     font-family:Helvetica,Arial,sans-serif; font-size:11px; font-weight:bold;
-    text-align:center; line-height:28px; z-index:50; cursor:pointer; }
+    text-align:center; line-height:26px; z-index:50; cursor:pointer; }
   .topBtn.active { background:#a30; color:#fff; border-color:#d40; }
   .topBtn.rec { background:#b11; color:#fff; border-color:#f44; }
   #btnEdit { right:0.8%; }
   #btnDiag { right:11.4%; }
   #btnPerf { right:22.0%; }
   #btnLog  { right:32.6%; }
-  #alertBar { position:absolute; top:0.8%; left:1%; padding:4px 10px; background:#a11; color:#fff;
+  #btnCtrl { right:43.2%; }
+  .ctrlHead { overflow:hidden; margin-bottom:6px; }
+  .ctrlTab { display:inline-block; padding:5px 10px; background:#1c252c; border:1px solid #354a5a;
+    color:#bfe; font-size:11px; font-weight:bold; cursor:pointer; margin-right:6px; }
+  .ctrlTab.active { background:#063; border-color:#0a5; color:#fff; }
+  .ctrlStop { float:right; padding:5px 12px; background:#a11; border:1px solid #f55; color:#fff;
+    font-size:11px; font-weight:bold; cursor:pointer; }
+  #ctrlStatus { font-family:monospace; font-size:11px; color:#8fd; background:#0a0a0a;
+    border:1px solid #333; padding:5px 8px; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #ctrlDidGrid { height:50%; overflow-y:auto; -webkit-overflow-scrolling:touch; border:1px solid #2a2a2a;
+    background:#0d0d0d; padding:4px; }
+  .didCard { display:inline-block; float:left; width:19%; min-height:46px; margin:0.5%;
+    background:#1b2228; border:1px solid #354552; color:#eee; font-size:11px; text-align:center;
+    padding:4px 3px; cursor:pointer; overflow:hidden; }
+  .didCard.sel { border-color:#1fb6ff; background:#132b3a; }
+  .didCard.mapped { border-color:#2ad17a; }
+  .ctrlTagBar { margin-top:6px; padding:6px 8px; background:#161616; border:1px solid #333; font-size:11px; }
+  #ctrlShowList { height:50%; overflow-y:auto; -webkit-overflow-scrolling:touch; border:1px solid #2a2a2a;
+    background:#0d0d0d; padding:6px; margin-top:6px; }
+  .showRow { overflow:hidden; padding:5px 6px; border-bottom:1px solid #222; font-size:12px; }
+  #alertBar { position:absolute; top:26px; left:1%; padding:4px 10px; background:#a11; color:#fff;
     border:1px solid #f55; font-family:Helvetica,Arial,sans-serif; font-size:12px; font-weight:bold;
     display:none; z-index:55; }
-  .panel { position:absolute; top:5.5%; left:6%; width:88%; height:86%; background:#111;
+  .panel { position:absolute; top:7.5%; left:6%; width:88%; height:85%; background:#111;
     border:2px solid #555; display:none; font-family:Helvetica,Arial,sans-serif; color:#eee;
     padding:12px 14px; overflow:hidden; z-index:60; }
   .panel h2 { margin:0 0 8px 0; font-size:17px; font-weight:bold; color:#fff; }
@@ -44,15 +64,16 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
     background:#1a2a33; border:1px solid #2a4a5a; color:#bfe; font-size:11px; text-align:left; cursor:pointer;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .diagBtn.danger { background:#331a1a; border-color:#5a2a2a; color:#eba; }
-  .udsRow { margin:4px 0 6px 0; font-size:12px; color:#ccc; overflow:hidden; }
-  .udsIn { width:64px; background:#0a0a0a; border:1px solid #444; color:#fff; padding:4px 6px;
-    font-family:monospace; font-size:12px; margin:0 8px 0 4px; text-transform:uppercase; }
-  .udsGo { display:inline-block; padding:4px 10px; background:#1c3526; border:1px solid #2e6b46;
-    color:#9fe; font-size:11px; font-weight:bold; cursor:pointer; }
-  #diagOut { background:#0a0a0a; border:1px solid #333; padding:8px 10px; height:40%;
+  .udsRow { margin:4px 0 6px 0; font-size:11px; color:#ccc; overflow:hidden; white-space:nowrap; }
+  .udsIn { width:46px; background:#0a0a0a; border:1px solid #444; color:#fff; padding:4px 4px;
+    font-family:monospace; font-size:11px; margin:0 4px 0 2px; text-transform:uppercase; }
+  .udsGo { display:inline-block; padding:4px 6px; background:#1c3526; border:1px solid #2e6b46;
+    color:#9fe; font-size:11px; font-weight:bold; cursor:pointer; margin-right:4px; }
+  .udsGo.active { background:#a30; border-color:#d40; color:#fff; }
+  #diagOut { background:#0a0a0a; border:1px solid #333; padding:8px 10px; height:31%;
     overflow-y:auto; -webkit-overflow-scrolling:touch; font-family:monospace; font-size:12px;
     color:#8fd; white-space:pre-wrap; margin-top:4px; }
-  #diagPeriodic { margin-top:6px; font-size:12px; color:#ccc; }
+  #diagPeriodic { margin-top:6px; font-size:11px; color:#ccc; line-height:1.8; }
   .perfHero { background:#0a0a0a; border:1px solid #333; padding:10px 14px; margin-bottom:10px; overflow:hidden; }
   .perfBig { float:left; width:48%; }
   .perfTime { font-size:42px; font-weight:bold; color:#1fb6ff; font-family:monospace; line-height:1.05; }
@@ -74,7 +95,8 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
 <div id="stage">
   <canvas id="c"></canvas>
   <div id="alertBar"></div>
-  <div id="btnLog" class="topBtn">LOG CSV</div>
+  <div id="btnCtrl" class="topBtn">SHOW / CTRL</div>
+  <div id="btnLog" class="topBtn">LOG FULL</div>
   <div id="btnPerf" class="topBtn">0-100 / REC</div>
   <div id="btnDiag" class="topBtn">DIAGNOST.</div>
   <div id="btnEdit" class="topBtn">EDITAR</div>
@@ -128,17 +150,39 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
       <div class="diagBtn" id="diagVin">VEICULO / VIN (Modo 09)</div>
       <div class="diagBtn" id="diagSniff">SNIFFER CAN PASSIVO (2s)</div>
       <div class="diagBtn danger" id="diagClear">APAGAR DTCs E MIL (04)</div>
+      <div class="diagBtn" id="diagMultiPid">TESTAR MULTI-PID (01)</div>
+      <div class="diagBtn" id="diagProbeCtrl">SONDAR BCM 0x2F (SEG.)</div>
+      <div class="diagBtn" id="diagCopy">EXPORTAR / COPIAR SAIDA</div>
     </div>
     <div class="udsRow">
-      UDS 22 manual: TX<input id="udsTxIn" class="udsIn" value="7E0" maxlength="3">
-      DID<input id="udsDidIn" class="udsIn" value="11BE" maxlength="4">
-      <span id="diagUdsRead" class="udsGo">LER UDS 22</span>
+      <select id="udsPreset" style="background:#0a0a0a;border:1px solid #444;color:#bfe;font-size:11px;padding:3px 4px;margin-right:4px;">
+        <option value="">Presets MQB...</option>
+        <option value="70E,0000,FFFF">BCM 0x70E TOTAL (0000-FFFF)</option>
+        <option value="714,0000,FFFF">Painel 0x714 TOTAL (0000-FFFF)</option>
+        <option value="713,0000,FFFF">ABS 0x713 TOTAL (0000-FFFF)</option>
+        <option value="712,0000,FFFF">Direcao 0x712 TOTAL (0000-FFFF)</option>
+        <option value="746,0000,FFFF">A/C 0x746 TOTAL (0000-FFFF)</option>
+        <option value="7E0,0000,FFFF">Motor 0x7E0 TOTAL (0000-FFFF)</option>
+        <option value="714,2200,22FF">Painel 2200-22FF</option>
+        <option value="70E,0000,3FFF">BCM 0000-3FFF (rapido)</option>
+      </select>
+      TX<input id="udsTxIn" class="udsIn" value="70E" maxlength="3">
+      DID<input id="udsDidIn" class="udsIn" value="0000" maxlength="4">
+      <span id="diagUdsRead" class="udsGo">LER</span>
+      ATE<input id="udsEndIn" class="udsIn" value="FFFF" maxlength="4">
+      <span id="diagUdsRange" class="udsGo">22</span>
+      <span id="diagUds2fRange" class="udsGo" style="background:#332614; border-color:#8a6220; color:#fd9;">2F SEG</span>
+      <span id="diagUds31Range" class="udsGo" style="background:#241c38; border-color:#5a3e94; color:#dcf;">31 SEG</span>
+      <span id="diagScanStop" class="udsGo" style="background:#3a1414; border-color:#842; color:#fbb;">PARAR</span>
     </div>
     <div id="diagOut">Selecione uma acao acima.</div>
     <div id="diagPeriodic">
-      <label><input type="checkbox" id="diagPeriodicChk"> Leitura periodica Modo 03 a cada</label>
+      <label><input type="checkbox" id="diagPeriodicChk"> Modo 03 a cada</label>
       <select id="diagPeriodicInterval"><option value="30">30s</option><option value="60" selected>60s</option><option value="120">120s</option></select>
       <span id="diagPeriodicStatus" style="color:#999;"></span>
+      <label style="margin-left:10px; color:#9fd;"><input type="checkbox" id="fullLogChk"> Log completo (todos PIDs)</label>
+      <span id="btnDbgConsole" class="udsGo" style="margin-left:8px; background:#1b2638; border-color:#355680; color:#bdf;">CONSOLE DEBUG</span>
+      <span id="btnOtaLink" class="udsGo" style="background:#262616; border-color:#665c28; color:#ee9;">OTA (/update)</span>
     </div>
     <div id="diagClose" class="closeBtn">FECHAR</div>
   </div>
@@ -151,6 +195,121 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
       <div class="perfBtn" id="btnLogSelect">SELECIONAR TUDO</div>
     </div>
     <div id="logClose" class="closeBtn">FECHAR</div>
+  </div>
+
+  <div id="ctrlPanel" class="panel">
+    <div class="ctrlHead">
+      <span id="tabCtrlMap" class="ctrlTab active">MAPEAR SAIDAS</span>
+      <span id="tabCtrlShow" class="ctrlTab">LIGHT SHOW (APRESENT.)</span>
+      <span id="btnIoStopAll" class="ctrlStop">PARAR TUDO</span>
+    </div>
+    <div id="ctrlStatus">Somente com carro parado (0 km/h). Toque em um DID para pulsar 2s e identificar a luz.</div>
+
+    <div id="ctrlMapView" style="height:76%;">
+      <div style="margin-bottom:5px; font-size:11px; color:#ccc; overflow:hidden;">
+        <span id="btnModBcm" class="udsGo active">BCM 0x70E (46)</span>
+        <span id="btnModCluster" class="udsGo">PAINEL 0x714 (7)</span>
+        <span id="btnBcmFilter" class="udsGo active">SO ATIVOS (27)</span>
+        Payload:<select id="ctrlPaySel" style="background:#0a0a0a;border:1px solid #444;color:#fff;font-size:11px;padding:2px 4px;margin:0 4px 0 3px;">
+          <option value="AUTO" selected>AUTO (nao-zero primeiro)</option>
+          <option value="64 00 00 00">64 00 00 00 (4B PWM B0)</option>
+          <option value="00 64 00 00">00 64 00 00 (4B PWM B1)</option>
+          <option value="64 64 64 64">64 64 64 64 (4B Tudo 100%)</option>
+          <option value="01 00 00 00">01 00 00 00 (4B B0=01)</option>
+          <option value="01 01 00 00">01 01 00 00 (4B ON Canal 1)</option>
+          <option value="01 02 00 00">01 02 00 00 (4B ON Canal 2)</option>
+          <option value="00 02 00 00">00 02 00 00 (4B Pulso Canal 2)</option>
+          <option value="01 64 00 00">01 64 00 00 (4B ON+100%)</option>
+          <option value="64 01 00 00">64 01 00 00 (4B 64+C1)</option>
+          <option value="64 01 00 64">64 01 00 64 (4B 80A5)</option>
+          <option value="00 01 00 00">00 01 00 00 (4B B1=01)</option>
+          <option value="00 00 64 00">00 00 64 00 (4B B2=64)</option>
+          <option value="00 00 00 64">00 00 00 64 (4B B3=64)</option>
+          <option value="FF FF FF FF">FF FF FF FF (4B All FF)</option>
+          <option value="00 00 00 00">00 00 00 00 (4B Zeros)</option>
+          <option value="64">64 (1B 100%)</option>
+          <option value="64 00">64 00 (2B B0=64)</option>
+          <option value="00 64">00 64 (2B B1=64)</option>
+          <option value="CUSTOM">Custom HEX...</option>
+          <option value="EMPTY">Vazio (0B)</option>
+        </select><input id="ctrlPayCustom" placeholder="ex:64 00 00" style="display:none;width:82px;background:#0a0a0a;border:1px solid #444;color:#fff;font-size:11px;padding:2px 4px;margin-right:4px;">
+        Dur:<select id="ctrlDurSel" style="background:#0a0a0a;border:1px solid #444;color:#fff;font-size:11px;padding:2px 4px;margin-left:3px;">
+          <option value="1000">1s</option>
+          <option value="2000" selected>2s</option>
+          <option value="3500">3.5s</option>
+          <option value="5000">5s</option>
+          <option value="8000">8s</option>
+        </select>
+      </div>
+      <div id="ctrlDidGrid"></div>
+      <div class="ctrlTagBar">
+        <div style="margin-bottom:4px;">
+          <strong id="ctrlSelInfo" style="color:#1fb6ff;">Nenhum DID selecionado</strong>
+          <select id="ctrlQuickTag" style="background:#0a0a0a;border:1px solid #444;color:#bfe;font-size:11px;padding:2px 4px;margin-left:8px;">
+            <option value="">Rotulo rapido...</option>
+            <option value="Seta Diant Esq">Seta Diant Esq</option>
+            <option value="Seta Diant Dir">Seta Diant Dir</option>
+            <option value="Seta Tras Esq">Seta Tras Esq</option>
+            <option value="Seta Tras Dir">Seta Tras Dir</option>
+            <option value="DRL Esq">DRL Esq</option>
+            <option value="DRL Dir">DRL Dir</option>
+            <option value="Farol Baixo Esq">Farol Baixo Esq</option>
+            <option value="Farol Baixo Dir">Farol Baixo Dir</option>
+            <option value="Farol Alto Esq">Farol Alto Esq</option>
+            <option value="Farol Alto Dir">Farol Alto Dir</option>
+            <option value="Lanterna Esq">Lanterna Esq</option>
+            <option value="Lanterna Dir">Lanterna Dir</option>
+            <option value="Neblina">Neblina</option>
+            <option value="Luz Freio">Luz Freio</option>
+            <option value="Luz Re">Luz Re</option>
+            <option value="Luz Placa">Luz Placa</option>
+            <option value="Luz Interna">Luz Interna</option>
+            <option value="Ponteiro/Painel">Ponteiro/Painel</option>
+            <option value="Buzina">Buzina</option>
+            <option value="Limpador">Limpador</option>
+            <option value="Trava">Trava</option>
+            <option value="Nada / Sem efeito">Nada / Sem efeito</option>
+          </select>
+        </div>
+        <div>
+          Nome:<input id="ctrlNameIn" style="width:120px;background:#0a0a0a;border:1px solid #444;color:#fff;padding:3px 5px;font-size:11px;margin:0 4px 0 3px;">
+          <span id="btnSaveTag" class="udsGo">SALVAR</span>
+          <span id="btnAddShow" class="udsGo" style="background:#193044;border-color:#2c5d88;color:#bde;">+ SHOW</span>
+          <span id="btnExportMap" class="udsGo" style="background:#2a2614;border-color:#6a5d24;color:#fe9;">EXPORTAR</span>
+          <span id="btnProbe27" class="udsGo" style="background:#192e24;border-color:#3a6a52;color:#9fd;">SONDAR 0x27 + ODX (SEG.)</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="ctrlShowView" style="display:none; height:76%;">
+      <div style="font-size:11px; color:#ccc; margin-bottom:4px;">
+        Padrao:<select id="showPatSel" style="background:#0a0a0a;border:1px solid #444;color:#fff;font-size:11px;padding:3px 5px;margin:0 8px 0 4px;">
+          <option value="0">SEQUENCIAL (1 por vez)</option>
+          <option value="1">VAI E VOLTA (scanner)</option>
+          <option value="2">ALTERNADO (par/impar)</option>
+          <option value="3">STROBO DUPLO</option>
+          <option value="4">TODOS PULSANDO</option>
+        </select>
+        Velocidade:<select id="showSpeedSel" style="background:#0a0a0a;border:1px solid #444;color:#fff;font-size:11px;padding:3px 5px;margin:0 8px 0 4px;">
+          <option value="450">Lento (450 ms)</option>
+          <option value="250" selected>Medio (250 ms)</option>
+          <option value="140">Rapido (140 ms)</option>
+          <option value="1500">Inspecao (1.5s)</option>
+          <option value="2500">Fora do carro (2.5s)</option>
+        </select>
+        <span id="btnShowClear" class="udsGo" style="background:#331a1a;border-color:#5a2a2a;color:#eba;">LIMPAR LISTA</span>
+        <span id="btnShowPreset" class="udsGo" style="background:#193044;border-color:#2c5d88;color:#9ef;">PRESET: SETAS + FREIO</span>
+        <span id="btnShowPresetFull" class="udsGo" style="background:#1c3326;border-color:#2e6b48;color:#9fd;">PRESET: SHOW COMPLETO</span>
+        <span id="btnShowHunt" class="udsGo" style="background:#3a2812;border-color:#8a6224;color:#fd9;">CACAR FAROIS #2 (16)</span>
+      </div>
+      <div id="ctrlShowList"></div>
+      <div style="margin-top:8px; overflow:hidden;">
+        <div id="btnShowStart" class="perfBtn" style="background:#063;border-color:#0a5;color:#fff;">INICIAR MODO APRESENTACAO</div>
+        <div id="btnShowStop" class="perfBtn danger">PARAR TUDO</div>
+      </div>
+      <div style="font-size:10px; color:#ff9a1f; margin-top:6px;">Seguranca: exige 0 km/h. Aborta e devolve controle automaticamente se o carro se mover ou desconectar.</div>
+    </div>
+    <div id="ctrlClose" class="closeBtn">FECHAR</div>
   </div>
 
   <div id="statusBar">-- ms/frame | -- fps</div>
@@ -457,7 +616,7 @@ function connectWS() {
   try {
     ws = new WebSocket('ws://192.168.4.1:81');
     ws.binaryType = 'arraybuffer';
-    ws.onopen = function() { liveMode = true; sendActivePids(); };
+    ws.onopen = function() { D = {}; liveMode = true; sendActivePids(); };
     ws.onclose = function() { liveMode = false; setTimeout(connectWS, 2000); };
     ws.onerror = function() {};
     ws.onmessage = function(evt) {
@@ -469,9 +628,15 @@ function connectWS() {
         var off = 2 + i * 5;
         if (off + 5 > dv.byteLength) break;
         var id = dv.getUint8(off);
-        var val = dv.getFloat32(off + 1, true);
-        var key = VIRT_MAP[id] || PID_TO_KEY[id];
-        if (key) D[key] = val;
+        if (id === 0xFE) {
+          D.espMs = dv.getUint32(off + 1, true);
+        } else if (id === 0xFF) {
+          D.canSeq = dv.getUint32(off + 1, true);
+        } else {
+          var val = dv.getFloat32(off + 1, true);
+          var key = VIRT_MAP[id] || PID_TO_KEY[id];
+          if (key) D[key] = val;
+        }
       }
       recordLogSample();
     };
@@ -498,7 +663,7 @@ function handleTextMessage(raw) {
     }
     supportedPids = nextSup;
     (msg.supportedPids || []).forEach(function(p) { supportedPids[p] = 1; });
-    var lines = ['Rescan concluido.', (msg.supportedPids || []).length + ' PID(s) Modo 01 suportado(s):'];
+    var lines = [(msg.auto ? 'Auto-scan inicial concluido.' : 'Rescan concluido.'), (msg.supportedPids || []).length + ' PID(s) Modo 01 suportado(s):'];
     lines.push((msg.supportedPids || []).join(', '));
     lines.push('Marcha real (PID A4): ' + (hasRealGear ? 'disponivel' : 'nao suportada (usando relacao Polo MPI)'));
     if (msg.vin) lines.push('', 'VIN: ' + msg.vin);
@@ -508,7 +673,9 @@ function handleTextMessage(raw) {
         lines.push('  ' + m.req + ' -> ' + m.resp + ' | ' + (m.name || '') + (m.part ? ' [' + m.part + ']' : ''));
       });
     }
-    diagOut.innerHTML = lines.join('\n');
+    if (!msg.auto || diagOut.innerHTML === 'Selecione uma acao acima.') {
+      diagOut.innerHTML = lines.join('\n');
+    }
     sendActivePids();
   } else if (msg.type === 'udsScanResult') {
     if (!supportedPids) {
@@ -527,7 +694,8 @@ function handleTextMessage(raw) {
       uLines.push('Nenhum DID estendido respondeu (verifique ignicao ligada).');
     } else {
       uItems.forEach(function(it) {
-        uLines.push('  ' + it.tx + ' [' + it.did + '] ' + it.name + ': ' + Number(it.val).toFixed(2) + ' (raw: ' + it.raw + ')');
+        var valTxt = (it.valid === false) ? '[SENTINELA / AUSENTE]' : Number(it.val).toFixed(2);
+        uLines.push('  ' + it.tx + ' [' + it.did + '] ' + it.name + ': ' + valTxt + ' (raw: ' + it.raw + ')');
       });
     }
     diagOut.innerHTML = uLines.join('\n');
@@ -577,8 +745,175 @@ function handleTextMessage(raw) {
       sLines.push('  ' + f.id + ' (' + f.cnt + 'x): ' + f.data);
     });
     diagOut.innerHTML = sLines.join('\n');
+  } else if (msg.type === 'multiPidResult') {
+    var mLines = ['Teste Multi-PID OBD-II Modo 01 (ECU 0x7DF):'];
+    mLines.push('  1 PID (0C): ' + (msg.singleUs ? (msg.singleUs / 1000).toFixed(2) + ' ms' : 'sem resposta'));
+    (msg.tests || []).forEach(function(t) {
+      mLines.push('  ' + t.n + ' PIDs: ' + (t.ok ? 'OK' : 'NAO SUP.') + ' | ' + (t.us / 1000).toFixed(2) + ' ms | len=' + t.len + (t.raw ? ' | ' + t.raw : ''));
+    });
+    diagOut.innerHTML = mLines.join('\n');
+  } else if (msg.type === 'udsRangeResult') {
+    if (!msg.ok) {
+      diagOut.innerHTML = 'Varredura UDS 0x22 bloqueada/erro: ' + (msg.err || 'erro desconhecido');
+      return;
+    }
+    var hits = msg.hits || [];
+    var rOut = ['Varredura UDS 0x22 ' + msg.tx + ' [' + msg.start + '..' + msg.end + '] (' + msg.scanned + ' testados): ' + hits.length + ' DID(s) encontrado(s)' + (msg.truncated ? ' (truncado em 48)' : '')];
+    if (hits.length === 0) {
+      rOut.push('  Nenhum DID respondeu nesta faixa.');
+    } else {
+      hits.forEach(function(h) {
+        rOut.push('  [' + h.did + '] (' + h.len + 'B): ' + h.raw);
+      });
+    }
+    diagOut.innerHTML = rOut.join('\n');
+  } else if (msg.type === 'controlProbeResult') {
+    if (!msg.ok) {
+      diagOut.innerHTML = 'Sonda 0x2F bloqueada: ' + (msg.err || 'erro');
+      return;
+    }
+    var pLines = ['Sonda Passiva UDS 0x2F (sem acionamento):'];
+    (msg.modules || []).forEach(function(m) {
+      var extTxt = m.extOk ? 'OK (0x50)' : ('NRC 0x' + (m.extNrc || 0).toString(16).toUpperCase());
+      var ioTxt  = m.ioOk  ? 'OK (0x6F)' : ('NRC 0x' + (m.ioNrc  || 0).toString(16).toUpperCase());
+      pLines.push('  ' + m.tx + ' ' + m.name + ' [' + (m.part || '-') + ']');
+      pLines.push('    SW: ' + (m.sw || '-') + ' | HW: ' + (m.hw || '-'));
+      pLines.push('    Sessao Estendida (10 03): ' + extTxt + ' | UDS 0x2F: ' + ioTxt);
+    });
+    diagOut.innerHTML = pLines.join('\n');
+  } else if (msg.type === 'fullScanErr') {
+    diagOut.innerHTML = 'Scan 0x' + (msg.mode || '') + ' ' + (msg.tx || '') + ' bloqueado/erro: ' + (msg.err || 'erro');
+  } else if (msg.type === 'fullScanProg') {
+    if (msg.scanned === 0 && msg.running) fullScanHits = [];
+    var nh = msg.newHits || [];
+    for (var hi = 0; hi < nh.length; hi++) fullScanHits.push(nh[hi]);
+    var tot = msg.total || 1;
+    var pct = Math.min(100, Math.floor((msg.scanned || 0) * 100 / tot));
+    var statusTxt = msg.running ? ('RODANDO (atual ' + (msg.cur || '') + ')') : (msg.reason || 'Concluido');
+    var fLines = ['Scan 0x' + msg.mode + ' ' + msg.tx + ' [' + msg.start + '..' + msg.end + '] | ' + pct + '% (' + (msg.scanned || 0) + '/' + tot + ') | ' + (msg.hitsCount || 0) + ' achado(s) | ' + statusTxt];
+    var maxShow = 150;
+    var startShow = fullScanHits.length > maxShow ? (fullScanHits.length - maxShow) : 0;
+    if (startShow > 0) fLines.push('  (... ' + startShow + ' anteriores ocultos na tela; veja todos em /scanlog)');
+    for (var hj = startShow; hj < fullScanHits.length; hj++) {
+      fLines.push('  ' + fullScanHits[hj]);
+    }
+    if (!msg.running) {
+      fLines.push('', 'Resultado completo salvo na placa: http://192.168.4.1/scanlog (ou toque em EXPORTAR / COPIAR SAIDA).');
+    }
+    diagOut.innerHTML = fLines.join('\n');
+    diagOut.scrollTop = diagOut.scrollHeight;
+  } else if (msg.type === 'dbgDump') {
+    dbgLines = msg.lines || [];
+    if (dbgLines.length > 80) dbgLines = dbgLines.slice(dbgLines.length - 80);
+    if (dbgActive) {
+      diagOut.innerHTML = dbgLines.length ? dbgLines.join('\n') : '(console debug vazio)';
+      diagOut.scrollTop = diagOut.scrollHeight;
+    }
+  } else if (msg.type === 'dbgLine') {
+    if (msg.line) {
+      dbgLines.push(msg.line);
+      if (dbgLines.length > 80) dbgLines.shift();
+      if (dbgActive) {
+        diagOut.innerHTML = dbgLines.join('\n');
+        diagOut.scrollTop = diagOut.scrollHeight;
+      }
+    }
+  } else if (msg.type === 'ioPulseResult') {
+    if (!msg.ok) {
+      var errTxt = msg.err || ('NRC 0x' + (msg.nrc || 0).toString(16).toUpperCase());
+      ctrlStatusEl.style.color = '#ff7b7b';
+      ctrlStatusEl.innerHTML = 'Falha ' + msg.tx + ' [' + msg.did + ']: ' + errTxt;
+    } else {
+      ctrlStatusEl.style.color = '#2ad17a';
+      ctrlStatusEl.innerHTML = 'OK! ' + msg.tx + ' [' + msg.did + '] pay=' + (msg.payHex || '-') + ' por ' + (msg.ms || 2000) + 'ms (' + (msg.raw || '') + ')';
+      var mKey = msg.tx.replace('0x', '') + ':' + msg.did;
+      if (!ioMap[mKey]) ioMap[mKey] = {};
+      if (msg.payHex) ioMap[mKey].pay = (msg.payHex === '-') ? 'EMPTY' : msg.payHex;
+      saveIoMap();
+      renderCtrlGrid();
+      renderShowList();
+    }
+  } else if (msg.type === 'ioStatus') {
+    ctrlStatusEl.style.color = msg.running ? '#1fb6ff' : '#ff9a1f';
+    ctrlStatusEl.innerHTML = msg.reason || (msg.running ? 'Light Show ativo!' : 'Encerrado.');
+  } else if (msg.type === 'probe2fLensResult') {
+    if (!msg.ok) {
+      ctrlStatusEl.style.color = '#ff7b7b';
+      ctrlStatusEl.innerHTML = msg.err || 'Erro na sonda de tamanhos 0x2F.';
+    } else {
+      ctrlStatusEl.style.color = '#2ad17a';
+      ctrlStatusEl.innerHTML = 'Sonda de tamanhos 0x2F concluida! Resultado aberto (e salvo em /scanlog).';
+      closeAllPanels();
+      logInfo.innerHTML = 'Tamanhos UDS 0x22 + 0x2F descobertos (tambem em http://192.168.4.1/scanlog):';
+      logText.value = msg.text || '';
+      logPanel.style.display = 'block';
+    }
+  } else if (msg.type === 'probe2fValsResult') {
+    if (!msg.ok) {
+      ctrlStatusEl.style.color = '#ff7b7b';
+      ctrlStatusEl.innerHTML = msg.err || 'Erro na sonda de payloads NRC 0x31.';
+    } else {
+      ctrlStatusEl.style.color = '#2ad17a';
+      ctrlStatusEl.innerHTML = 'Sonda NRC 0x31 concluida! Resultado aberto (e salvo em /scanlog).';
+      closeAllPanels();
+      logInfo.innerHTML = 'Payloads 0x2F para DIDs NRC 0x31 (tambem salvo em http://192.168.4.1/scanlog):';
+      logText.value = msg.text || '';
+      logPanel.style.display = 'block';
+    }
+  } else if (msg.type === 'probe4bProfResult') {
+    if (!msg.ok) {
+      ctrlStatusEl.style.color = '#ff7b7b';
+      ctrlStatusEl.innerHTML = msg.err || 'Erro ao perfilar DIDs 4B.';
+    } else {
+      ctrlStatusEl.style.color = '#2ad17a';
+      ctrlStatusEl.innerHTML = 'Perfil 4B concluido! Resultado aberto (e salvo em /scanlog).';
+      closeAllPanels();
+      logInfo.innerHTML = 'Perfil B0..B3 dos DIDs ativos BCM (tambem em http://192.168.4.1/scanlog):';
+      logText.value = msg.text || '';
+      logPanel.style.display = 'block';
+    }
+  } else if (msg.type === 'probeB1Result') {
+    if (!msg.ok) {
+      ctrlStatusEl.style.color = '#ff7b7b';
+      ctrlStatusEl.innerHTML = msg.err || 'Erro ao mapear canais B1.';
+    } else {
+      ctrlStatusEl.style.color = '#2ad17a';
+      ctrlStatusEl.innerHTML = 'Mapeamento B1 concluido! Resultado aberto (e salvo em /scanlog).';
+      closeAllPanels();
+      logInfo.innerHTML = 'Canais B1 e B0 do BCM 0x70E (tambem salvo em http://192.168.4.1/scanlog):';
+      logText.value = msg.text || '';
+      logPanel.style.display = 'block';
+    }
+  } else if (msg.type === 'probe27Result') {
+    if (!msg.ok) {
+      ctrlStatusEl.style.color = '#ff7b7b';
+      ctrlStatusEl.innerHTML = msg.err || 'Erro na sonda 0x27.';
+    } else {
+      ctrlStatusEl.style.color = '#2ad17a';
+      ctrlStatusEl.innerHTML = 'Sonda 0x27 + ODX concluida! Resultado aberto (e salvo em /scanlog).';
+      closeAllPanels();
+      logInfo.innerHTML = 'RequestSeed 0x27 + ODX do BCM 0x70E (tambem salvo em http://192.168.4.1/scanlog):';
+      logText.value = msg.text || '';
+      logPanel.style.display = 'block';
+    }
   }
 }
+
+var STATIC_LOG_PIDS = { '13':1, '1C':1, '21':1, '30':1, '31':1, '41':1, '4D':1, '4E':1, '4F':1, '50':1, '51':1 };
+var REDUNDANT_UDS_PIDS = { 'B3':1, 'B7':1, 'B8':1 };
+var DEFAULT_FULL_FALLBACK = ['03','04','05','06','07','0B','0E','0F','11','14','15','1F','2E','2F','33','3C','42','43','44','45','46','47','49','4A','4C','52'];
+
+function loadFullLogPref() {
+  try {
+    var v = window.localStorage.getItem('candash_full_log');
+    if (v === '0') return false;
+  } catch (e) {}
+  return true;
+}
+function saveFullLogPref(val) {
+  try { window.localStorage.setItem('candash_full_log', val ? '1' : '0'); } catch (e) {}
+}
+var fullLogMode = loadFullLogPref();
 
 function sendActivePids() {
   if (!ws || ws.readyState !== 1) return;
@@ -591,6 +926,16 @@ function sendActivePids() {
     if (p.pid) set[p.pid] = 1;
     if (p.reqPids) {
       for (var j = 0; j < p.reqPids.length; j++) set[p.reqPids[j]] = 1;
+    }
+  }
+  if (logActive && fullLogMode) {
+    if (supportedPids) {
+      for (var sp in supportedPids) if (supportedPids.hasOwnProperty(sp)) {
+        var pidNum = parseInt(sp, 16);
+        if (PID_TO_KEY[pidNum] && !STATIC_LOG_PIDS[sp] && !REDUNDANT_UDS_PIDS[sp]) set[sp] = 1;
+      }
+    } else {
+      for (var f = 0; f < DEFAULT_FULL_FALLBACK.length; f++) set[DEFAULT_FULL_FALLBACK[f]] = 1;
     }
   }
   var pids = [];
@@ -629,10 +974,12 @@ function resize() {
   canvas.style.width = W + 'px';
   canvas.style.height = H + 'px';
 
-  var topH = H * 0.46;
-  rpmRegion  = { x:W*0.02,  y:H*0.04, w:W*0.315, h:topH-H*0.04 };
-  spdRegion  = { x:W*0.355, y:H*0.04, w:W*0.315, h:topH-H*0.04 };
-  gearRegion = { x:W*0.685, y:H*0.08, w:W*0.30,  h:topH-H*0.11 };
+  var topH = H * 0.47;
+  var topPad = Math.max(H * 0.085, 58);
+  var gearPad = Math.max(H * 0.105, 64);
+  rpmRegion  = { x:W*0.02,  y:topPad,  w:W*0.305, h:topH - topPad };
+  spdRegion  = { x:W*0.345, y:topPad,  w:W*0.305, h:topH - topPad };
+  gearRegion = { x:W*0.715, y:gearPad, w:W*0.265, h:topH - gearPad - H * 0.01 };
 
   slotRegions = [];
   var gx = W * 0.02, gy = H * 0.51, gap = Math.max(6, W * 0.01), cols = 4, rows = 2;
@@ -782,11 +1129,16 @@ function updatePerfPanel() {
   document.getElementById('recTotalHrs').innerHTML= (D.totalHours || 0).toFixed(1) + ' h';
 }
 
-var logActive = false, logStartMs = 0, logCols = [], logRows = [], LOG_MAX_ROWS = 108000;
+var logActive = false, logStartMs = 0, logStartEspMs = null, lastLoggedCanSeq = -1, logCols = [], logRows = [], LOG_MAX_ROWS = 36000;
 var btnLog = document.getElementById('btnLog'),
     logPanel = document.getElementById('logPanel'),
     logText = document.getElementById('logText'),
     logInfo = document.getElementById('logInfo');
+
+function updateLogBtnLabel() {
+  if (!logActive) btnLog.innerHTML = fullLogMode ? 'LOG FULL' : 'LOG TELA';
+}
+updateLogBtnLabel();
 
 function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
@@ -810,11 +1162,38 @@ function startLog() {
       logCols.push(k);
     }
   }
-  var hdr = ['timestamp_ms', 'elapsed_s', 'mode', 'rpm', 'speed_real_kmh', 'speed_obd_kmh', 'gear', 'accel_g', 'trip_km'];
+  if (fullLogMode) {
+    var listPids = [];
+    if (supportedPids) {
+      for (var sp in supportedPids) if (supportedPids.hasOwnProperty(sp)) listPids.push(sp);
+      listPids.sort();
+    } else {
+      listPids = DEFAULT_FULL_FALLBACK.slice(0);
+    }
+    for (var m = 0; m < listPids.length; m++) {
+      var code = listPids[m];
+      if (STATIC_LOG_PIDS[code] || REDUNDANT_UDS_PIDS[code]) continue;
+      var key = PID_TO_KEY[parseInt(code, 16)];
+      if (key && PARAMS[key] && !seen[key]) {
+        seen[key] = 1;
+        logCols.push(key);
+      }
+    }
+    if (!seen['vacuum'] && (!supportedPids || (supportedPids['0B'] && supportedPids['33']))) {
+      seen['vacuum'] = 1; logCols.push('vacuum');
+    }
+    if (!seen['afr'] && (!supportedPids || (supportedPids['44'] && supportedPids['52']))) {
+      seen['afr'] = 1; logCols.push('afr');
+    }
+  }
+  var hdr = ['esp_ms', 'client_ms', 'elapsed_s', 'can_seq', 'mode', 'rpm', 'speed_real_kmh', 'speed_obd_kmh', 'gear', 'accel_g', 'trip_km'];
   for (var c = 0; c < logCols.length; c++) hdr.push(logCols[c]);
   logRows = [hdr.join(',')];
   logStartMs = Date.now();
+  logStartEspMs = null;
+  lastLoggedCanSeq = -1;
   logActive = true;
+  sendActivePids();
   btnLog.className = 'topBtn rec';
   btnLog.innerHTML = 'REC 00:00';
 }
@@ -822,11 +1201,13 @@ function startLog() {
 function stopLog() {
   if (!logActive) return;
   logActive = false;
+  sendActivePids();
   btnLog.className = 'topBtn';
-  btnLog.innerHTML = 'LOG CSV';
+  updateLogBtnLabel();
 
   var d = new Date(logStartMs || Date.now());
-  var fname = 'polo_telemetry_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
+  var prefix = fullLogMode ? 'polo_full_' : 'polo_tela_';
+  var fname = prefix + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
               '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + '.csv';
   var csv = logRows.join('\n');
   var totalSamples = Math.max(0, logRows.length - 1);
@@ -860,12 +1241,24 @@ function stopLog() {
 
 function recordLogSample() {
   if (!logActive) return;
+  if (liveMode && D.canSeq !== undefined) {
+    if (D.canSeq === lastLoggedCanSeq) return;
+    lastLoggedCanSeq = D.canSeq;
+  }
   var now = Date.now();
-  var elapsed = ((now - logStartMs) / 1000).toFixed(3);
+  var espMs = (liveMode && D.espMs !== undefined) ? D.espMs : now;
+  if (liveMode && D.espMs !== undefined) {
+    if (logStartEspMs === null) logStartEspMs = D.espMs;
+  }
+  var elapsed = (liveMode && logStartEspMs !== null)
+    ? ((D.espMs - logStartEspMs) / 1000).toFixed(3)
+    : ((now - logStartMs) / 1000).toFixed(3);
   var spdReal = (D.speedReal !== undefined) ? D.speedReal : (D.speed || 0);
   var row = [
+    espMs,
     now,
     elapsed,
+    (liveMode && D.canSeq !== undefined) ? D.canSeq : 0,
     liveMode ? 'LIVE' : 'SIM',
     Math.round(D.rpm || 0),
     spdReal.toFixed(1),
@@ -931,7 +1324,7 @@ function loop() {
 // ============================================================
 // 4. CONTROLE DE PAINEIS E EVENTOS TOUCH
 // ============================================================
-var editMode = false, diagActive = false, perfActive = false;
+var editMode = false, diagActive = false, perfActive = false, ctrlActive = false;
 var editPanel = document.getElementById('editPanel'),
     editOpts = document.getElementById('editOpts'),
     editTitle = document.getElementById('editTitle'),
@@ -939,9 +1332,11 @@ var editPanel = document.getElementById('editPanel'),
 var diagPanel = document.getElementById('diagPanel'),
     diagOut = document.getElementById('diagOut');
 var perfPanel = document.getElementById('perfPanel');
+var ctrlPanel = document.getElementById('ctrlPanel');
 var btnEdit = document.getElementById('btnEdit'),
     btnDiag = document.getElementById('btnDiag'),
-    btnPerf = document.getElementById('btnPerf');
+    btnPerf = document.getElementById('btnPerf'),
+    btnCtrl = document.getElementById('btnCtrl');
 
 function bind(el, fn) {
   var touched = false;
@@ -954,9 +1349,11 @@ function closeAllPanels() {
   diagPanel.style.display = 'none';
   perfPanel.style.display = 'none';
   logPanel.style.display  = 'none';
-  diagActive = false; perfActive = false;
+  ctrlPanel.style.display = 'none';
+  diagActive = false; perfActive = false; ctrlActive = false;
   btnDiag.className = 'topBtn';
   btnPerf.className = 'topBtn';
+  btnCtrl.className = 'topBtn';
 }
 
 bind(btnLog, function() {
@@ -998,6 +1395,16 @@ bind(btnPerf, function() {
   btnPerf.className = perfActive ? 'topBtn active' : 'topBtn';
   perfPanel.style.display = perfActive ? 'block' : 'none';
   updatePerfPanel();
+});
+
+bind(btnCtrl, function() {
+  var next = !ctrlActive;
+  closeAllPanels();
+  editMode = false; btnEdit.className = 'topBtn'; btnEdit.innerHTML = 'EDITAR';
+  ctrlActive = next;
+  btnCtrl.className = ctrlActive ? 'topBtn active' : 'topBtn';
+  ctrlPanel.style.display = ctrlActive ? 'block' : 'none';
+  if (ctrlActive) { renderCtrlGrid(); renderShowList(); }
 });
 
 bind(canvas, function(e) {
@@ -1043,13 +1450,400 @@ function openEdit(idx) {
 bind(document.getElementById('editClose'), function() { editPanel.style.display = 'none'; });
 bind(document.getElementById('diagClose'), function() { diagActive = false; btnDiag.className = 'topBtn'; diagPanel.style.display = 'none'; });
 bind(document.getElementById('perfClose'), function() { perfActive = false; btnPerf.className = 'topBtn'; perfPanel.style.display = 'none'; });
+bind(document.getElementById('ctrlClose'), function() { ctrlActive = false; btnCtrl.className = 'topBtn'; ctrlPanel.style.display = 'none'; });
+
+// ============================================================
+// 4b. CONTROLE DE SAIDAS (0x2F) & LIGHT SHOW
+// ============================================================
+var BCM_DIDS = [
+  '0358','0940','0941','0942','0946','0948','094A','094B','094C','094D','094E','094F',
+  '0950','0951','0953','0955','0957','095A','095B','095C','095D','0962','0963','0964',
+  '0965','0966','0967','0968','0969','096B','096C','096F','0971','0972','0974','0976',
+  '0977','097B','09A2','09AD','09AE','09FB','8015','80A5','80AE','80BD'
+];
+var BCM_ACTIVE_DIDS = [
+  '0358','0940','0941','0942','0946','0948','094D','0950','0951','0953','0957','095A',
+  '095C','095D','0965','0966','0967','0969','0971','0972','0976','097B','09AD','09AE',
+  '09FB','8015','80A5'
+];
+var CLUSTER_DIDS = ['0144','0147','0148','024B','024C','024D','0348'];
+var ctrlCurTx = '70E', ctrlSelDid = '0940', bcmOnlyActive = true;
+var ctrlStatusEl = document.getElementById('ctrlStatus');
+var ctrlDidGrid = document.getElementById('ctrlDidGrid');
+var ctrlShowListEl = document.getElementById('ctrlShowList');
+
+function loadJsonLS(key, defVal) {
+  try {
+    var r = window.localStorage.getItem(key);
+    if (r) return JSON.parse(r);
+  } catch (e) {}
+  return defVal;
+}
+var ioMap = loadJsonLS('candash_io_map_v1', {});
+var IO_MAP_SEEDS = {
+  '70E:0940': { name:'LED Pisca Alerta', pay:'64 00 00 00' },
+  '70E:0942': { name:'Porta Malas',      pay:'64' },
+  '70E:0946': { pay:'00 64 00 00' },
+  '70E:0948': { name:'Setas (00=Esq/01=Dir/02=Ambas)', pay:'01 00 00 00' },
+  '70E:094D': { name:'Luz Freio',        pay:'64 00' },
+  '70E:0957': { name:'Luz Interna',      pay:'64 00 00 00' },
+  '70E:095C': { name:'Desembacador Traseiro', pay:'64 00 00 00' },
+  '70E:0965': { name:'Limpador Frente (01 01)', pay:'01 01 00 00' },
+  '70E:0966': { name:'Buzina',           pay:'64' },
+  '70E:0967': { name:'Limpador Frente (5 modos)', pay:'01 00 00 00' },
+  '70E:0969': { name:'Luz Botoes Int',   pay:'00 00 00 00' },
+  '70E:0971': { pay:'64' },
+  '70E:0976': { name:'LED Trava Portas', pay:'00 00 00 00' },
+  '70E:09FB': { pay:'64 00' },
+  '70E:8015': { name:'LED Alarme',       pay:'00 00 00 00' },
+  '714:0148': { name:'[CUIDADO] Reseta Painel' },
+  '714:024B': { name:'[CUIDADO] Reinicia Painel' },
+  '714:024C': { name:'[CUIDADO] Desliga Painel' },
+  '714:024D': { name:'[CUIDADO] Desliga Painel' }
+};
+var ioMapDirty = false;
+var DANGEROUS_CLUSTER_KEYS = { '714:0148':1, '714:024B':1, '714:024C':1, '714:024D':1 };
+for (var mk in ioMap) if (ioMap.hasOwnProperty(mk)) {
+  if (!ioMap[mk].name && ioMap[mk].pay === '00 00 00 00') {
+    delete ioMap[mk].pay;
+    ioMapDirty = true;
+  }
+  if (DANGEROUS_CLUSTER_KEYS[mk] && ioMap[mk].pay === 'FF FF FF FF') {
+    delete ioMap[mk].pay;
+    ioMapDirty = true;
+  }
+}
+if (ioMap['70E:0957'] && ioMap['70E:0957'].pay === '00 00 00 00') {
+  ioMap['70E:0957'].pay = '64 00 00 00';
+  ioMapDirty = true;
+}
+if (ioMap['70E:095C'] && (ioMap['70E:095C'].name === 'Rele (barulho)' || ioMap['70E:095C'].name === 'Um rel\u00e9 faz barulho')) {
+  ioMap['70E:095C'].name = 'Desembacador Traseiro';
+  ioMapDirty = true;
+}
+for (var sk in IO_MAP_SEEDS) if (IO_MAP_SEEDS.hasOwnProperty(sk)) {
+  if (!ioMap[sk]) {
+    ioMap[sk] = IO_MAP_SEEDS[sk];
+    ioMapDirty = true;
+  } else {
+    if (!ioMap[sk].name && IO_MAP_SEEDS[sk].name) { ioMap[sk].name = IO_MAP_SEEDS[sk].name; ioMapDirty = true; }
+    if (!ioMap[sk].pay && IO_MAP_SEEDS[sk].pay) { ioMap[sk].pay = IO_MAP_SEEDS[sk].pay; ioMapDirty = true; }
+  }
+}
+var ioShowItems = loadJsonLS('candash_io_show_v1', []);
+function saveIoMap() { try { window.localStorage.setItem('candash_io_map_v1', JSON.stringify(ioMap)); } catch (e) {} }
+if (ioMapDirty) saveIoMap();
+function saveIoShow() { try { window.localStorage.setItem('candash_io_show_v1', JSON.stringify(ioShowItems)); } catch (e) {} }
+
+function updateSelInfo() {
+  var k = ctrlCurTx + ':' + ctrlSelDid;
+  var info = ioMap[k] || {};
+  document.getElementById('ctrlSelInfo').innerHTML = 'Selecionado: 0x' + ctrlCurTx + ' [' + ctrlSelDid + ']';
+  document.getElementById('ctrlNameIn').value = info.name || '';
+}
+
+function pulseDid(tx, did) {
+  if (!liveMode || !ws || ws.readyState !== 1) {
+    ctrlStatusEl.style.color = '#ff7b7b';
+    ctrlStatusEl.innerHTML = 'ESP32 desconectado (conecte no Wi-Fi Polo_Telemetry).';
+    return;
+  }
+  var pay = document.getElementById('ctrlPaySel').value || 'AUTO';
+  var ms = parseInt(document.getElementById('ctrlDurSel').value || '2000', 10);
+  if (pay === 'CUSTOM') {
+    pay = (document.getElementById('ctrlPayCustom').value || '').replace(/^\s+|\s+$/g, '').toUpperCase();
+    if (!pay) {
+      ctrlStatusEl.style.color = '#ff9a1f';
+      ctrlStatusEl.innerHTML = 'Digite os bytes hex no campo Custom HEX (ex: 64 00 00).';
+      return;
+    }
+  } else if (pay === 'AUTO') {
+    var info = ioMap[tx + ':' + did];
+    if (info && info.name && info.pay) pay = info.pay;
+  }
+  ctrlStatusEl.style.color = '#1fb6ff';
+  ctrlStatusEl.innerHTML = 'Pulsando 0x' + tx + ' [' + did + '] (pay=' + pay + ')...';
+  sendCmd({cmd:'ioPulse', tx:tx, did:did, pay:pay, ms:ms});
+}
+
+function renderCtrlGrid() {
+  var list = (ctrlCurTx === '714') ? CLUSTER_DIDS : (bcmOnlyActive ? BCM_ACTIVE_DIDS : BCM_DIDS);
+  ctrlDidGrid.innerHTML = '';
+  for (var i = 0; i < list.length; i++) {
+    (function(did) {
+      var k = ctrlCurTx + ':' + did;
+      var info = ioMap[k] || {};
+      var d = document.createElement('div');
+      d.className = 'didCard' + (did === ctrlSelDid ? ' sel' : '') + (info.name ? ' mapped' : '');
+      var sub = info.name ? info.name : (info.pay ? ('pay: ' + info.pay) : '--');
+      d.innerHTML = '<strong>' + did + '</strong><br><small style="color:' + (info.name ? '#2ad17a' : '#8fd') + ';">' + sub + '</small>';
+      d.addEventListener('click', function() {
+        ctrlSelDid = did;
+        updateSelInfo();
+        renderCtrlGrid();
+        pulseDid(ctrlCurTx, did);
+      }, false);
+      ctrlDidGrid.appendChild(d);
+    })(list[i]);
+  }
+  updateSelInfo();
+}
+
+function renderShowList() {
+  ctrlShowListEl.innerHTML = '';
+  if (!ioShowItems.length) {
+    ctrlShowListEl.innerHTML = '<div style="color:#888;font-size:12px;padding:8px;">Lista vazia. Na aba MAPEAR SAIDAS, toque nos DIDs e clique em + ADD AO SHOW.</div>';
+    return;
+  }
+  for (var i = 0; i < ioShowItems.length; i++) {
+    (function(idx) {
+      var it = ioShowItems[idx];
+      var info = ioMap[it.tx + ':' + it.did] || {};
+      var row = document.createElement('div');
+      row.className = 'showRow';
+      var lbl = (idx + 1) + '. 0x' + it.tx + ' [' + it.did + '] ' + (it.name || info.name || '(sem nome)') + ' (pay:' + (it.pay || info.pay || 'AUTO') + ')';
+      var txt = document.createElement('span');
+      txt.innerHTML = lbl;
+      row.appendChild(txt);
+
+      var bRem = document.createElement('span');
+      bRem.className = 'udsGo';
+      bRem.style.cssFloat = 'right';
+      bRem.style.background = '#3a1414';
+      bRem.style.borderColor = '#842';
+      bRem.innerHTML = 'X';
+      bRem.addEventListener('click', function() {
+        ioShowItems.splice(idx, 1);
+        saveIoShow();
+        renderShowList();
+      }, false);
+      row.appendChild(bRem);
+
+      if (idx > 0) {
+        var bUp = document.createElement('span');
+        bUp.className = 'udsGo';
+        bUp.style.cssFloat = 'right';
+        bUp.innerHTML = 'SUBIR';
+        bUp.addEventListener('click', function() {
+          var tmp = ioShowItems[idx - 1];
+          ioShowItems[idx - 1] = ioShowItems[idx];
+          ioShowItems[idx] = tmp;
+          saveIoShow();
+          renderShowList();
+        }, false);
+        row.appendChild(bUp);
+      }
+      ctrlShowListEl.appendChild(row);
+    })(i);
+  }
+}
+
+bind(document.getElementById('tabCtrlMap'), function() {
+  document.getElementById('tabCtrlMap').className = 'ctrlTab active';
+  document.getElementById('tabCtrlShow').className = 'ctrlTab';
+  document.getElementById('ctrlMapView').style.display = 'block';
+  document.getElementById('ctrlShowView').style.display = 'none';
+});
+bind(document.getElementById('tabCtrlShow'), function() {
+  document.getElementById('tabCtrlShow').className = 'ctrlTab active';
+  document.getElementById('tabCtrlMap').className = 'ctrlTab';
+  document.getElementById('ctrlShowView').style.display = 'block';
+  document.getElementById('ctrlMapView').style.display = 'none';
+  renderShowList();
+});
+bind(document.getElementById('btnModBcm'), function() {
+  ctrlCurTx = '70E'; ctrlSelDid = '0940';
+  document.getElementById('btnModBcm').className = 'udsGo active';
+  document.getElementById('btnModCluster').className = 'udsGo';
+  renderCtrlGrid();
+});
+bind(document.getElementById('btnModCluster'), function() {
+  ctrlCurTx = '714'; ctrlSelDid = '0144';
+  document.getElementById('btnModCluster').className = 'udsGo active';
+  document.getElementById('btnModBcm').className = 'udsGo';
+  renderCtrlGrid();
+});
+bind(document.getElementById('btnBcmFilter'), function() {
+  bcmOnlyActive = !bcmOnlyActive;
+  ctrlCurTx = '70E';
+  document.getElementById('btnModBcm').className = 'udsGo active';
+  document.getElementById('btnModCluster').className = 'udsGo';
+  var bf = document.getElementById('btnBcmFilter');
+  bf.innerHTML = bcmOnlyActive ? 'SO ATIVOS (27)' : 'TODOS BCM (46)';
+  bf.className = bcmOnlyActive ? 'udsGo active' : 'udsGo';
+  renderCtrlGrid();
+});
+document.getElementById('ctrlPaySel').addEventListener('change', function() {
+  document.getElementById('ctrlPayCustom').style.display = (this.value === 'CUSTOM') ? 'inline-block' : 'none';
+}, false);
+bind(document.getElementById('btnProbe27'), function() {
+  if (!liveMode || !ws || ws.readyState !== 1) {
+    ctrlStatusEl.style.color = '#ff7b7b';
+    ctrlStatusEl.innerHTML = 'ESP32 desconectado (conecte no Wi-Fi Polo_Telemetry).';
+    return;
+  }
+  ctrlStatusEl.style.color = '#1fb6ff';
+  ctrlStatusEl.innerHTML = 'Consultando RequestSeed 0x27 e ODX do BCM 0x70E (100% passivo)...';
+  sendCmd({ cmd:'probe27' });
+});
+document.getElementById('ctrlQuickTag').addEventListener('change', function() {
+  if (this.value) {
+    document.getElementById('ctrlNameIn').value = this.value;
+    this.value = '';
+  }
+}, false);
+bind(document.getElementById('btnSaveTag'), function() {
+  var k = ctrlCurTx + ':' + ctrlSelDid;
+  if (!ioMap[k]) ioMap[k] = {};
+  ioMap[k].name = (document.getElementById('ctrlNameIn').value || '').replace(/^\s+|\s+$/g, '');
+  saveIoMap();
+  renderCtrlGrid();
+  renderShowList();
+});
+bind(document.getElementById('btnAddShow'), function() {
+  if (ioShowItems.length >= 16) {
+    ctrlStatusEl.style.color = '#ff9a1f';
+    ctrlStatusEl.innerHTML = 'Limite maximo de 16 itens no Show.';
+    return;
+  }
+  var k = ctrlCurTx + ':' + ctrlSelDid;
+  var info = ioMap[k] || {};
+  var selPay = document.getElementById('ctrlPaySel').value || 'AUTO';
+  var chosenPay = selPay;
+  if (selPay === 'CUSTOM') {
+    chosenPay = (document.getElementById('ctrlPayCustom').value || '').replace(/^\s+|\s+$/g, '').toUpperCase();
+    if (!chosenPay) {
+      ctrlStatusEl.style.color = '#ff9a1f';
+      ctrlStatusEl.innerHTML = 'Digite os bytes hex no campo Custom HEX antes de adicionar ao Show.';
+      return;
+    }
+  } else if (selPay === 'AUTO') {
+    chosenPay = info.pay || 'AUTO';
+  }
+  var chosenName = (document.getElementById('ctrlNameIn').value || '').replace(/^\s+|\s+$/g, '') || info.name || '';
+  ioShowItems.push({ tx:ctrlCurTx, did:ctrlSelDid, pay:chosenPay, name:chosenName });
+  saveIoShow();
+  ctrlStatusEl.style.color = '#2ad17a';
+  ctrlStatusEl.innerHTML = 'Adicionado 0x' + ctrlCurTx + ' [' + ctrlSelDid + '] (pay:' + chosenPay + ') ao Show (' + ioShowItems.length + ' itens).';
+});
+bind(document.getElementById('btnExportMap'), function() {
+  var lines = ['=== MAPA 0x2F DESCOBERTO ==='];
+  for (var k in ioMap) if (ioMap.hasOwnProperty(k)) {
+    var it = ioMap[k];
+    if (it.name || it.pay) {
+      lines.push(k + ' | nome=' + (it.name || '-') + ' | pay=' + (it.pay || 'AUTO'));
+    }
+  }
+  if (ioShowItems.length) {
+    lines.push('', '=== SHOW CONFIGURADO ===');
+    for (var s = 0; s < ioShowItems.length; s++) {
+      var si = ioShowItems[s];
+      var inf = ioMap[si.tx + ':' + si.did] || {};
+      lines.push((s + 1) + '. ' + si.tx + ':' + si.did + ' (' + (si.name || inf.name || '-') + ') pay=' + (si.pay || inf.pay || 'AUTO'));
+    }
+  }
+  closeAllPanels();
+  logInfo.innerHTML = 'Mapa de saidas 0x2F (copie ou selecione tudo abaixo):';
+  logText.value = lines.join('\n');
+  logPanel.style.display = 'block';
+});
+bind(document.getElementById('btnShowClear'), function() {
+  ioShowItems = [];
+  saveIoShow();
+  renderShowList();
+});
+bind(document.getElementById('btnShowPreset'), function() {
+  ioShowItems = [
+    { tx:'70E', did:'0948', pay:'01 00 00 00', name:'Seta Esquerda (F+T)' },
+    { tx:'70E', did:'0948', pay:'01 01 00 00', name:'Seta Direita (F+T)' },
+    { tx:'70E', did:'094D', pay:'64 00',       name:'Luz Freio' },
+    { tx:'70E', did:'0957', pay:'64 00 00 00', name:'Luz Interna' }
+  ];
+  saveIoShow();
+  renderShowList();
+  ctrlStatusEl.style.color = '#2ad17a';
+  ctrlStatusEl.innerHTML = 'Preset carregado (Setas Esq+Dir, Freio e Luz Interna continua). Teste SEQUENCIAL, ALTERNADO ou STROBO DUPLO!';
+});
+bind(document.getElementById('btnShowPresetFull'), function() {
+  ioShowItems = [
+    { tx:'70E', did:'0948', pay:'01 00 00 00', name:'Seta Esquerda (F+T)' },
+    { tx:'70E', did:'0948', pay:'01 01 00 00', name:'Seta Direita (F+T)' },
+    { tx:'70E', did:'0948', pay:'01 02 00 00', name:'Pisca-Alerta (Ambas)' },
+    { tx:'70E', did:'094D', pay:'64 00',       name:'Luz Freio' },
+    { tx:'70E', did:'0957', pay:'64 00 00 00', name:'Luz Interna' },
+    { tx:'70E', did:'0940', pay:'64 00 00 00', name:'LED Pisca Alerta' }
+  ];
+  saveIoShow();
+  renderShowList();
+  ctrlStatusEl.style.color = '#2ad17a';
+  ctrlStatusEl.innerHTML = 'Show Completo carregado (Setas Esq/Dir/Alerta, Freio, Luz Interna e LED).';
+});
+bind(document.getElementById('btnShowHunt'), function() {
+  ioShowItems = [
+    { tx:'70E', did:'0941', pay:'64 00 00 00', name:'0941 B0=64' },
+    { tx:'70E', did:'0941', pay:'FF FF FF FF', name:'0941 FFx4' },
+    { tx:'70E', did:'095A', pay:'64 00 00 00', name:'095A B0=64' },
+    { tx:'70E', did:'095A', pay:'FF FF FF FF', name:'095A FFx4' },
+    { tx:'70E', did:'095D', pay:'64 00 00 00', name:'095D B0=64' },
+    { tx:'70E', did:'095D', pay:'FF FF FF FF', name:'095D FFx4' },
+    { tx:'70E', did:'097B', pay:'64 00 00 00', name:'097B B0=64' },
+    { tx:'70E', did:'097B', pay:'FF FF FF FF', name:'097B FFx4' },
+    { tx:'70E', did:'09AD', pay:'64 00 00 00', name:'09AD B0=64' },
+    { tx:'70E', did:'09AE', pay:'64 00 00 00', name:'09AE B0=64' },
+    { tx:'70E', did:'0358', pay:'64 00 00 00', name:'0358 B0=64' },
+    { tx:'70E', did:'0971', pay:'64',          name:'0971 1B=64' },
+    { tx:'70E', did:'0950', pay:'64 02 00 00', name:'0950 64+B1=02' },
+    { tx:'70E', did:'0951', pay:'64 02 00 00', name:'0951 64+B1=02' },
+    { tx:'70E', did:'0953', pay:'64 02 00 00', name:'0953 64+B1=02' },
+    { tx:'70E', did:'80A5', pay:'64 02 00 64', name:'80A5 64+B1=02+B3=64' }
+  ];
+  document.getElementById('showPatSel').value = '0';
+  document.getElementById('showSpeedSel').value = '1500';
+  saveIoShow();
+  renderShowList();
+  ctrlStatusEl.style.color = '#fd9';
+  ctrlStatusEl.innerHTML = 'CACAR FAROIS #2 pronta (SEM limpadores, SEQUENCIAL 1.5s)! Olhe frente e traseira do carro.';
+});
+bind(document.getElementById('btnShowStart'), function() {
+  if (!liveMode || !ws || ws.readyState !== 1) {
+    ctrlStatusEl.style.color = '#ff7b7b';
+    ctrlStatusEl.innerHTML = 'ESP32 desconectado.';
+    return;
+  }
+  if (!ioShowItems.length) {
+    ctrlStatusEl.style.color = '#ff9a1f';
+    ctrlStatusEl.innerHTML = 'Adicione saidas ao Show antes de iniciar.';
+    return;
+  }
+  var payloadItems = [];
+  for (var i = 0; i < ioShowItems.length; i++) {
+    var si = ioShowItems[i];
+    var inf = ioMap[si.tx + ':' + si.did] || {};
+    payloadItems.push({ tx:si.tx, did:si.did, pay:(si.pay || inf.pay || 'AUTO') });
+  }
+  var pat = parseInt(document.getElementById('showPatSel').value || '0', 10);
+  var stp = parseInt(document.getElementById('showSpeedSel').value || '250', 10);
+  sendCmd({ cmd:'ioShow', pattern:pat, stepMs:stp, items:payloadItems });
+});
+function sendIoStopAll() { sendCmd({ cmd:'ioStop' }); }
+bind(document.getElementById('btnIoStopAll'), sendIoStopAll);
+bind(document.getElementById('btnShowStop'), sendIoStopAll);
 
 // ============================================================
 // 5. DIAGNOSTICO REAL E CRONOMETRO
 // ============================================================
 var clearArmed = false, recResetArmed = false, periodicTimer = null;
+var dbgActive = false, dbgLines = [], fullScanHits = [];
+var btnDbgConsole = document.getElementById('btnDbgConsole');
+
+function setDbgMode(on) {
+  dbgActive = !!on;
+  btnDbgConsole.className = dbgActive ? 'udsGo active' : 'udsGo';
+  sendCmd({cmd:'dbg', enable:dbgActive});
+}
 
 function requireLive(msg) {
+  if (dbgActive) setDbgMode(false);
   if (!liveMode || !ws || ws.readyState !== 1) {
     diagOut.innerHTML = 'ESP32 desconectado (modo simulacao). Conecte no Wi-Fi Polo_Telemetry.';
     return false;
@@ -1072,11 +1866,67 @@ bind(document.getElementById('diagScanUds'), function() {
 });
 bind(document.getElementById('diagUdsRead'), function() {
   clearArmed = false;
-  var tx  = (document.getElementById('udsTxIn').value || '7E0').replace(/[^0-9a-fA-F]/g, '');
-  var did = (document.getElementById('udsDidIn').value || '11BE').replace(/[^0-9a-fA-F]/g, '');
+  var tx  = (document.getElementById('udsTxIn').value || '70E').replace(/[^0-9a-fA-F]/g, '');
+  var did = (document.getElementById('udsDidIn').value || '2200').replace(/[^0-9a-fA-F]/g, '');
   if (requireLive('Consultando UDS 0x22 TX 0x' + tx.toUpperCase() + ' DID 0x' + did.toUpperCase() + '...')) {
     sendCmd({cmd:'udsRead', tx:tx, did:did});
   }
+});
+function startFullScanUI(mode) {
+  clearArmed = false;
+  var tx = (document.getElementById('udsTxIn').value || '70E').replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+  var st = (document.getElementById('udsDidIn').value || '0000').replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+  var en = (document.getElementById('udsEndIn').value || 'FFFF').replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+  if (tx === '715') {
+    diagOut.innerHTML = 'Modulo Airbag (0x715) bloqueado por seguranca.';
+    return;
+  }
+  fullScanHits = [];
+  if (requireLive('Iniciando scan 0x' + mode + ' TX 0x' + tx + ' [' + st + '..' + en + ']...')) {
+    sendCmd({cmd:'fullScan', mode:mode, tx:tx, start:st, end:en});
+  }
+}
+bind(document.getElementById('diagUdsRange'), function() { startFullScanUI('22'); });
+bind(document.getElementById('diagUds2fRange'), function() { startFullScanUI('2F'); });
+bind(document.getElementById('diagUds31Range'), function() { startFullScanUI('31'); });
+bind(document.getElementById('diagScanStop'), function() {
+  if (liveMode && ws && ws.readyState === 1) sendCmd({cmd:'stopScan'});
+});
+document.getElementById('udsPreset').addEventListener('change', function() {
+  var v = this.value;
+  if (!v) return;
+  var parts = v.split(',');
+  if (parts.length === 3) {
+    document.getElementById('udsTxIn').value  = parts[0];
+    document.getElementById('udsDidIn').value = parts[1];
+    document.getElementById('udsEndIn').value = parts[2];
+  }
+}, false);
+bind(btnDbgConsole, function() {
+  if (!liveMode || !ws || ws.readyState !== 1) {
+    diagOut.innerHTML = 'ESP32 desconectado (modo simulacao). Conecte no Wi-Fi Polo_Telemetry.';
+    return;
+  }
+  setDbgMode(!dbgActive);
+  if (dbgActive) diagOut.innerHTML = 'Carregando console de debug...';
+});
+bind(document.getElementById('btnOtaLink'), function() {
+  window.location.href = '/update';
+});
+bind(document.getElementById('diagMultiPid'), function() {
+  clearArmed = false;
+  if (requireLive('Testando Multi-PID OBD-II Modo 01 (2, 3 e 6 PIDs)...')) sendCmd({cmd:'testMultiPid'});
+});
+bind(document.getElementById('diagProbeCtrl'), function() {
+  clearArmed = false;
+  if (requireLive('Sondando BCM (0x70E) e Painel (0x714) para UDS 0x2F (somente leitura/retorno)...')) sendCmd({cmd:'probeControl'});
+});
+bind(document.getElementById('diagCopy'), function() {
+  var txt = diagOut.innerText || diagOut.textContent || '';
+  closeAllPanels();
+  logInfo.innerHTML = 'Saida do diagnostico (copie ou selecione tudo abaixo):';
+  logText.value = txt;
+  logPanel.style.display = 'block';
 });
 bind(document.getElementById('diagDtcStored'), function() {
   clearArmed = false;
@@ -1123,6 +1973,15 @@ function schedulePeriodic() {
 }
 chk.addEventListener('change', schedulePeriodic, false);
 sel.addEventListener('change', schedulePeriodic, false);
+
+var fullLogChk = document.getElementById('fullLogChk');
+fullLogChk.checked = fullLogMode;
+fullLogChk.addEventListener('change', function() {
+  fullLogMode = !!fullLogChk.checked;
+  saveFullLogPref(fullLogMode);
+  updateLogBtnLabel();
+  if (logActive) sendActivePids();
+}, false);
 
 bind(document.getElementById('btnResetTimer'), function() { sendCmd({cmd:'resetTimer'}); });
 bind(document.getElementById('btnResetTrip'),  function() { sendCmd({cmd:'resetTrip'}); });
